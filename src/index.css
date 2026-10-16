@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0B0A09;
+    color: #EAE3DA;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Lora', Georgia, serif;
+    background-color: #0B0A09;
+    color: #EAE3DA;
+    overflow-x: hidden;
+  }
+}
+
+/* Subtle Dark Editorial Grain Texture */
+.editorial-grain {
+  background-image: radial-gradient(rgba(255, 245, 235, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Magazine Style Drop Cap for the First Letter Paragraph (Dark Theme) */
+.editorial-dropcap::first-letter {
+  float: left;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 3.25rem;
+  line-height: 0.84;
+  padding-top: 3px;
+  padding-right: 10px;
+  padding-bottom: 2px;
+  font-weight: 600;
+  color: #D48472;
+}
+
+@media (min-width: 640px) {
+  .editorial-dropcap::first-letter {
+    font-size: 4.25rem;
+    line-height: 0.82;
+    padding-top: 4px;
+    padding-right: 14px;
+    padding-bottom: 2px;
+  }
+}
+
+/* Subtle Photo Shimmer / Parlama Effect on Hover */
+.photo-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.photo-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 235, 220, 0.14) 50%,
+    rgba(255, 255, 255, 0) 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.group:hover .photo-shimmer::after {
+  transform: translateX(120%);
+}
+
+/* Minimalist Range Input (Scrubber & Volume) - Dark Mode */
+input[type='range'].editorial-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+input[type='range'].editorial-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+}
+
+input[type='range'].editorial-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #D48472;
+  border: 2px solid #161311;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+  margin-top: -5px;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+@media (min-width: 640px) {
+  input[type='range'].editorial-range::-webkit-slider-thumb {
+    width: 12px;
+    height: 12px;
+    margin-top: -4px;
+  }
+}
+
+input[type='range'].editorial-range:hover::-webkit-slider-thumb {
+  transform: scale(1.22);
+  background: #E59885;
+}
+
+/* Custom Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0A09;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2E2823;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D48472;
+}
